@@ -1,0 +1,3 @@
+## 2024-05-19 - [Cart Page Clear Button Protection]
+**Learning:** Destructive actions like clearing a shopping cart without confirmation can lead to significant user frustration and accidental data loss. Relying on native browser dialogues (like `window.confirm`) disrupts the user flow and isn't customizable or visually appealing.
+**Action:** Implement an inline confirmation step (e.g., clicking the button changes its state to "Click to confirm", accompanied by a warning animation) using React local state and timeouts. Always pair this with dynamic `aria-label` updates so screen reader users are aware of the new button state.
