@@ -1,0 +1,3 @@
+## 2026-05-21 - Animated Inline Confirmations vs window.confirm
+**Learning:** Implementing destructive actions (like clearing a cart) with native `window.confirm` creates a blocking, jarring user experience that disrupts flow. However, adding completely new CSS classes with raw inline styles to achieve an animated inline confirmation can break existing base CSS transitions, causing visual jank.
+**Action:** Use React `useState` coupled with scoped CSS modules (toggling pre-defined classes like `.clearBtnConfirm`) to create smooth, animated, non-blocking inline confirmations that preserve existing transitions, and always update `aria-label` dynamically to ensure screen reader users are informed of the state change.
