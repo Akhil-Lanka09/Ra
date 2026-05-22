@@ -1,0 +1,3 @@
+## 2024-05-22 - [Accessible Inline Destructive Confirmation]
+**Learning:** When dealing with destructive actions like clearing a cart, using a smooth, timeout-based inline confirmation (swapping button text/style) provides a much better UX than native blocking `window.confirm` dialogs. Additionally, dynamically updating the `aria-label` based on the state is crucial so screen reader users are also informed of the required secondary confirmation step.
+**Action:** Default to using inline state-based confirmations for destructive actions in this app, ensuring both the visual state (via CSS modules) and the accessible state (via `aria-label`) are updated synchronously. Use `useRef` for timeouts to prevent memory leaks.
