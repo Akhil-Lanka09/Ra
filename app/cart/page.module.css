@@ -68,9 +68,15 @@
   border-radius: 4px;
   cursor: pointer;
   font-family: 'Jost', sans-serif;
-  transition: all 0.2s;
+  transition: all 0.2s, transform 0.2s;
 }
 .clearBtn:hover { border-color: #c01818; color: #c01818; }
+.clearConfirm {
+  background: rgba(192, 24, 24, 0.1);
+  border-color: #c01818;
+  color: #c01818;
+  transform: scale(0.95);
+}
 
 .qtyControl {
   display: flex;

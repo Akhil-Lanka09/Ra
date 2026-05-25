@@ -1,0 +1,3 @@
+## 2024-05-25 - Smooth Inline Confirmation Transitions
+**Learning:** When implementing inline confirmation states that involve dynamically changing text content (e.g., from "Clear all" to "Click to confirm"), using standard layout transitions can cause abrupt visual resizing or jank.
+**Action:** Utilize transitions on the `transform` property (such as scaling down slightly, `transform: scale(0.95)`) paired with color changes instead of width-altering transitions. This provides a clear, smooth, and interactive signal without causing layout shifts. Ensure `aria-label` is updated dynamically, avoiding semantically incorrect roles like `role="alert"` mid-interaction.
