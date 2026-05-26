@@ -72,6 +72,13 @@
 }
 .clearBtn:hover { border-color: #c01818; color: #c01818; }
 
+.clearBtnConfirm {
+  background: #c01818;
+  color: #fff;
+  border-color: #c01818;
+  transform: scale(0.95);
+}
+
 .qtyControl {
   display: flex;
   align-items: center;
