@@ -1,0 +1,3 @@
+## 2024-05-27 - [Inline Confirmation Pattern]
+**Learning:** Using inline confirmations (e.g. changing button text to "Click to confirm") instead of modals is an effective pattern for destructive actions like clearing a cart. It's crucial to manage dynamic text changes with appropriate aria-labels and avoid width-altering transitions that cause layout shifts. Using transform: scale() is a better approach for smooth state changes.
+**Action:** When implementing inline confirmations, use `transform: scale()` paired with color changes instead of width-altering transitions, and ensure `aria-label`s are dynamically updated to reflect the button's current state.
