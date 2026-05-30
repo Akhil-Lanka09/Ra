@@ -1,0 +1,3 @@
+## 2024-05-30 - Inline UI Confirmations without Layout Shifts
+**Learning:** When implementing inline confirmation states on buttons (like 'Clear all'), transitioning width or using raw inline styles can cause abrupt layout shifts and visual jank. Toggling a CSS module class that applies `transform: scale()` paired with color changes provides a much smoother, contained interaction that users perceive as highly responsive and safe.
+**Action:** Always prefer `transform: scale()` over structural changes (width/padding) for brief, interactive button states, and encapsulate these styles in CSS modules to preserve existing transition rules.
