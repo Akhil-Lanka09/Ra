@@ -1,0 +1,3 @@
+## 2024-05-18 - [Animated Inline Confirmations]
+**Learning:** For destructive actions like clearing a cart, using native browser dialogs interrupts flow. Inline confirmations are smoother but require a fixed width to prevent layout shifting when the text changes from "Clear all" to "Click to confirm". Additionally, applying a scale down transform and color change clearly indicates the new interactive state without jarring the layout.
+**Action:** Always add a `min-width` and `text-align: center` when swapping text content on interactive buttons, and rely on `transform` and `color` transitions rather than width/height transitions for state changes.
