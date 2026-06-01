@@ -1,0 +1,3 @@
+## 2026-06-01 - Animated Inline Confirmations
+**Learning:** When implementing inline confirmations (like "Click to confirm") that swap text content, the container width will change, causing jarring layout shifts. Simply applying inline styles to trigger transitions can override the base component's CSS transition properties.
+**Action:** Use fixed `min-width` and `text-align: center` on the base button class to prevent layout shifting. For the interaction itself, use toggled CSS module classes (e.g., applying `transform: scale(0.96)`) alongside color changes rather than width transitions or native `window.confirm` dialogs to keep the UI smooth and responsive.
