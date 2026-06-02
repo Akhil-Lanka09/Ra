@@ -1,0 +1,3 @@
+## 2026-06-02 - Animated Inline Confirmations for Destructive Actions
+**Learning:** Relying on native browser `window.confirm` dialogs disrupts the user flow and feels jarring. For non-critical destructive actions like clearing a shopping cart, users prefer a smooth, context-aware interaction within the UI itself.
+**Action:** When implementing destructive UI actions where space allows, prefer implementing a two-step animated inline confirmation state using React state and CSS transitions. Ensure the container has a set `min-width` and centered text to prevent layout shifts during the text change, and dynamically update the `aria-label` for accessibility.
