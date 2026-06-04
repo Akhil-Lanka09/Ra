@@ -1,0 +1,3 @@
+## 2025-02-14 - Inline Confirmation for Destructive Actions in Cart
+**Learning:** Destructive actions like "Clear all" in the cart can lead to poor UX if clicked accidentally. Using a 2-step inline confirmation (e.g., swapping text to "Click to confirm") is a great pattern, but it requires careful CSS management (like setting `min-width` and `text-align: center`) to prevent jarring layout shifts when the text changes length. Furthermore, icon-only buttons (`+`, `-`, `✕`) in list views often lack accessible names.
+**Action:** When implementing inline text-swap confirmations, always define a `min-width` to prevent layout jank. Always explicitly verify that icon-only buttons in repeated lists have context-aware `aria-label`s (e.g., `Remove ${item.name}`).
