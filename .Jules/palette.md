@@ -1,0 +1,3 @@
+## 2024-06-06 - Inline Confirmation for Destructive Actions
+**Learning:** Native `window.confirm` dialogs disrupt the flow. Using inline state changes on buttons for destructive actions like clearing a cart provides a much smoother, app-like experience. However, swapping text without fixed widths causes jarring layout shifts, and using raw inline styles can override base transitions.
+**Action:** Used React state with a timeout (managed via `useRef` and `useEffect` for cleanup) to toggle a dedicated CSS module class (`.clearBtnConfirm`). Added `min-width` and `text-align: center` to the base class, and used a `transform: scale(0.95)` with color changes for a smooth, accessible inline confirmation.
