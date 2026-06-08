@@ -1,0 +1,3 @@
+## 2024-06-08 - Inline Confirmations for Destructive Actions
+**Learning:** For destructive actions like clearing the cart, native browser dialogs are blocking and feel jarring. Using an inline confirmation (changing the button state temporarily) feels much smoother. However, to prevent layout shifts during the text change ("Clear all" to "Click to confirm"), the button needs a fixed or `min-width` and `text-align: center`.
+**Action:** Always apply a `min-width` and `text-align: center` when implementing inline confirmation buttons that swap text content to maintain a stable layout. Also, ensure the `aria-label` is updated to announce the new required action to screen readers.
