@@ -1,4 +1,5 @@
 'use client';
+import { useState, useEffect, useRef } from 'react';
 import { useCart } from '@/context/CartContext';
 import Link from 'next/link';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -7,6 +8,27 @@ import styles from './page.module.css';
 
 export default function CartPage() {
   const { items, removeItem, updateQty, total, count, clearCart } = useCart();
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const clearConfirmTimeout = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (clearConfirmTimeout.current) window.clearTimeout(clearConfirmTimeout.current);
+    };
+  }, []);
+
+  const handleClearClick = () => {
+    if (showClearConfirm) {
+      clearCart();
+      setShowClearConfirm(false);
+      if (clearConfirmTimeout.current) window.clearTimeout(clearConfirmTimeout.current);
+    } else {
+      setShowClearConfirm(true);
+      clearConfirmTimeout.current = window.setTimeout(() => {
+        setShowClearConfirm(false);
+      }, 3000);
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -72,7 +94,13 @@ export default function CartPage() {
           <div className={styles.itemsList}>
             <div className={styles.listHeader}>
               <h2 className={styles.listTitle}>Cart Items</h2>
-              <button className={styles.clearBtn} onClick={clearCart}>Clear all</button>
+              <button
+                className={`${styles.clearBtn} ${showClearConfirm ? styles.clearBtnConfirm : ''}`}
+                onClick={handleClearClick}
+                aria-label={showClearConfirm ? "Click again to confirm clearing all items" : "Clear all items"}
+              >
+                {showClearConfirm ? 'Click to confirm' : 'Clear all'}
+              </button>
             </div>
 
             {items.map(item => {
