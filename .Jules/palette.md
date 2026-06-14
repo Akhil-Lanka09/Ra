@@ -1,0 +1,3 @@
+## 2024-06-14 - Smooth Inline Confirmations for Destructive Actions
+**Learning:** For destructive UI actions like clearing a cart, using a smooth, animated inline confirmation state (two-step button interaction) provides a significantly better user experience than relying on native, blocking browser dialogs (`window.confirm`). It prevents abrupt layout shifts and avoids jarring visual interruptions.
+**Action:** When implementing destructive actions, prefer an inline confirmation state toggling CSS module classes (`scale` transform and color change) with a `setTimeout` auto-reset, ensuring accessibility is maintained via dynamic `aria-label` updates.
