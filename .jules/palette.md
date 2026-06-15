@@ -1,0 +1,3 @@
+## 2024-06-15 - Smooth Inline Confirmations for Destructive Actions
+**Learning:** For destructive actions (like clearing the entire shopping cart), using native `window.confirm` dialogs creates abrupt, blocking experiences. Implementing an inline 'Confirm?' state swap on the button itself is much smoother, but simply swapping text can cause a jarring layout shift if the button width changes.
+**Action:** When implementing interactive text-swapping confirmations, always explicitly set `min-width` and `text-align: center` on the container, and pair it with a CSS transform (e.g. `transform: scale(0.95)`) for clear visual feedback without disrupting the page layout.
