@@ -1,0 +1,3 @@
+## 2024-10-24 - Cart Accessibility and Destructive Action UX
+**Learning:** Found an accessibility pattern where icon-only cart control buttons (`+`, `-`, `✕`) were missing proper `aria-label`s, making them difficult to use for screen readers. Additionally, replacing an abrupt destructive action ("Clear all" cart items) with a smooth, CSS-transitioned inline confirmation state (two-tap "Sure?") prevents accidental data loss without relying on jarring native browser dialogs.
+**Action:** Always verify icon-only interactive elements have `aria-label`s. For destructive UI actions, implement reusable inline confirmation states using React state and CSS module class toggles (with `transform` scaling instead of width changes) to maintain a smooth, layout-stable experience.
