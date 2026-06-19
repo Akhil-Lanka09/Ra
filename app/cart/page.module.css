@@ -69,8 +69,17 @@
   cursor: pointer;
   font-family: 'Jost', sans-serif;
   transition: all 0.2s;
+  min-width: 80px;
+  text-align: center;
 }
 .clearBtn:hover { border-color: #c01818; color: #c01818; }
+
+.confirmClearBtn {
+  color: #c01818;
+  border-color: #c01818;
+  background-color: #fef5f5;
+  transform: scale(0.95);
+}
 
 .qtyControl {
   display: flex;
