@@ -1,0 +1,3 @@
+## 2024-10-24 - Animated Inline Confirmations without Layout Shifts
+**Learning:** When implementing inline confirmation states (e.g., changing "Clear all" to "Click to confirm"), modifying text length causes button resizing which creates jarring layout shifts. Native `window.confirm` dialogues block the thread and feel dated.
+**Action:** Always pre-allocate space using a reasonable `min-width` and `text-align: center` on the base button class. Use a combination of a CSS `scale` transform and color change via a modifier class (e.g., `.clearBtnConfirm`) to signal an active, destructive state seamlessly without breaking page flow.
