@@ -1,0 +1,3 @@
+## 2024-06-23 - Inline Confirmation Animation Pattern
+**Learning:** When implementing inline destructive confirmations (like changing button text from 'Clear all' to 'Sure? Click to clear'), native HTML buttons will auto-resize to fit their content, causing jarring layout shifts for surrounding elements.
+**Action:** Always set a fixed `min-width` and `text-align: center` on the base button class. Use CSS transitions on the `transform` property (e.g., `scale(0.95)`) paired with color changes to visually indicate the confirmation state smoothly, without relying on `role="alert"` mid-interaction which is an accessibility anti-pattern.
