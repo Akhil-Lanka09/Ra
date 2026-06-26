@@ -1,0 +1,3 @@
+## 2024-05-24 - Inline Confirmations for Destructive Actions
+**Learning:** Native browser dialogs (like `window.confirm`) block the main thread and provide a jarring user experience. Relying entirely on them for destructive actions like clearing a cart disrupts the flow.
+**Action:** Use smooth, animated inline confirmations for destructive UI actions. This can be achieved gracefully using local React state (`useState`, `useRef`) combined with toggling CSS module classes that alter text, background color, and scale (`transform`) while keeping layout dimensions stable (`min-width`, `text-align: center`), ensuring both a modern feel and continued keyboard accessibility.
