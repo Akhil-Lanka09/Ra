@@ -33,3 +33,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+node_modules/
+next_output.log
+pnpm-lock.yaml
+venv/
