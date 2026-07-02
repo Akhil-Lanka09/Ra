@@ -1,0 +1,4 @@
+
+## 2024-05-30 - Interactive Confirmation State without Layout Shift
+**Learning:** When adding inline confirmation states that swap text content (e.g., "Clear all" to "Click to confirm"), the sudden width change causes jarring layout shifts. Standard CSS transitions on width are often inadequate or jittery. Additionally, assigning `role="alert"` or `aria-expanded` dynamically to simple confirmation buttons is semantically incorrect and can confuse screen readers.
+**Action:** When implementing inline confirmations, explicitly define a `min-width` and `text-align: center` on the base button class to accommodate the longest text string. Trigger visual feedback for the new state using `transform: scale()` paired with color transitions via a distinct CSS module class (e.g., `.clearBtnConfirm`). Update the button's explicit `aria-label` dynamically to narrate the state change to assistive technologies without altering the native button role.
