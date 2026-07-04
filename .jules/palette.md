@@ -1,0 +1,3 @@
+## 2024-07-04 - Smooth Inline Destructive Confirmations
+**Learning:** For destructive actions like clearing the cart, native alerts are blocking and jarring. A smooth animated inline text change works well, but requires fixed widths or `min-width` + `text-align: center` along with `transform: scale()` to prevent layout shifts. Also, the `aria-label` should dynamically describe the confirmation state for screen readers without changing the element's role to alert, which causes noise.
+**Action:** Use this inline timeout + transform scale pattern for all minor destructive actions across the app to maintain smooth flow, ensuring `aria-label` updates dynamically to reflect the changed state.
