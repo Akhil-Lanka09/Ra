@@ -1,4 +1,5 @@
 'use client';
+import { useState, useRef, useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
 import Link from 'next/link';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
@@ -7,6 +8,25 @@ import styles from './page.module.css';
 
 export default function CartPage() {
   const { items, removeItem, updateQty, total, count, clearCart } = useCart();
+  const [confirmClear, setConfirmClear] = useState(false);
+  const clearTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (clearTimer.current) window.clearTimeout(clearTimer.current);
+    };
+  }, []);
+
+  const handleClearClick = () => {
+    if (confirmClear) {
+      clearCart();
+      setConfirmClear(false);
+      if (clearTimer.current) window.clearTimeout(clearTimer.current);
+    } else {
+      setConfirmClear(true);
+      clearTimer.current = window.setTimeout(() => setConfirmClear(false), 3000);
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -72,7 +92,13 @@ export default function CartPage() {
           <div className={styles.itemsList}>
             <div className={styles.listHeader}>
               <h2 className={styles.listTitle}>Cart Items</h2>
-              <button className={styles.clearBtn} onClick={clearCart}>Clear all</button>
+              <button
+                className={`${styles.clearBtn} ${confirmClear ? styles.clearBtnConfirm : ''}`}
+                onClick={handleClearClick}
+                aria-label={confirmClear ? "Confirm clear all" : "Clear all items"}
+              >
+                {confirmClear ? "Tap to confirm" : "Clear all"}
+              </button>
             </div>
 
             {items.map(item => {
@@ -93,11 +119,11 @@ export default function CartPage() {
                     </div>
                   </div>
                   <div className={styles.qtyControl}>
-                    <button className={styles.qtyBtn} onClick={() => updateQty(item.id, item.qty - 1)}>−</button>
+                    <button className={styles.qtyBtn} aria-label="Decrease quantity" onClick={() => updateQty(item.id, item.qty - 1)}>−</button>
                     <span className={styles.qtyNum}>{item.qty}</span>
-                    <button className={styles.qtyBtn} onClick={() => updateQty(item.id, item.qty + 1)}>+</button>
+                    <button className={styles.qtyBtn} aria-label="Increase quantity" onClick={() => updateQty(item.id, item.qty + 1)}>+</button>
                   </div>
-                  <button className={styles.removeBtn} onClick={() => removeItem(item.id)} title="Remove">✕</button>
+                  <button className={styles.removeBtn} aria-label="Remove item" onClick={() => removeItem(item.id)} title="Remove">✕</button>
                 </div>
               );
             })}
