@@ -1,0 +1,3 @@
+## 2024-07-06 - Inline Confirmations for Destructive Actions
+**Learning:** Using native browser `window.confirm` dialogues is disruptive and breaks immersion. When implementing dynamic inline confirmation buttons (e.g. "Clear all" -> "Tap to confirm"), changing text can cause jarring layout shifts if the button width changes.
+**Action:** When implementing interactive buttons that swap text content for state changes, explicitly set a `min-width` and `text-align: center` in CSS to prevent layout shifts. Pair with CSS transitions (like a subtle scale down) instead of width-altering animations for a smooth, accessible experience.
