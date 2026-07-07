@@ -1,0 +1,3 @@
+## 2024-05-18 - Avoid Blocking UI with Native Dialogs
+**Learning:** For destructive actions like clearing the cart, native browser dialogs (`window.confirm`) can feel jarring and block the UI completely. Implementing inline confirmation states using React local state and CSS transitions provides a much smoother, context-aware experience.
+**Action:** When confirming destructive actions (e.g. clear cart, delete item), use an inline confirm button state (e.g. "Clear all" -> "Are you sure?") with a subtle CSS transform scale, rather than a blocking native alert or prompt. Always ensure a timeout clears the confirm state.
